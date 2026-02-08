@@ -31,7 +31,7 @@ A production-style Notes backend built with **Node.js, Express, Prisma, and Post
 
 ### Prisma Studio
 ![Prisma Studio](prisma-studio.png)
-![Prisma Studio](prisma-studio(2).png)
+![Prisma Studio](prisma-studio_(2).png)
 
 
 ## Run Locally
