@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String        @id @default(uuid())
+  email     String        @unique
+  password  String
+  notes     Note[]
+  logs      ActivityLog[]
+  createdAt DateTime      @default(now())
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  tags      String[]
+  pinned    Boolean  @default(false)
+  archived  Boolean  @default(false)
+  deleted   Boolean  @default(false)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId,deleted])
+  @@index([userId,updatedAt])
+
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  action    String
+  noteId    String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
